@@ -48,9 +48,10 @@ logging:
   options:
     gcp-project: very-normal
 
-# Kamal prunes this app's older images and containers after each deploy. Two keep one
-# version for a rollback, and they keep the shared 20 GB disk free.
-retain_containers: 2
+# Kamal prunes this app's older images and containers after each deploy. It keeps the
+# running version and this many older ones, so 1 keeps one version for a rollback
+# and keeps the shared 20 GB disk free.
+retain_containers: 1
 
 builder:
   arch: amd64
