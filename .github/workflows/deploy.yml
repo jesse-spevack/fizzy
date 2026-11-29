@@ -78,7 +78,3 @@ jobs:
 
       - name: Deploy with Kamal
         run: bin/kamal deploy
-
-      - name: Prune old Docker images on server
-        if: success()
-        run: ssh jesse@34.63.167.166 "docker image prune -a --filter 'until=72h' -f"
